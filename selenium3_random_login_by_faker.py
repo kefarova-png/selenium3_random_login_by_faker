@@ -1,6 +1,5 @@
 #  Импортируем необходимые библиотеки и модули
 import time
-from selenium.webdriver.common.keys import Keys
 from faker import Faker
 from selenium import webdriver
 from selenium.webdriver.chrome.service import Service as ChromeService
@@ -17,6 +16,7 @@ driver = webdriver.Chrome(
     service=ChromeService(ChromeDriverManager().install()),
     options=options
 )
+
 #  Открываем вебдрайвером ссылку
 driver.get('https://saucedemo.com/')
 #  Устанавливаем размер окна
