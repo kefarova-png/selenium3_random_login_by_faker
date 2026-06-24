@@ -7,14 +7,12 @@ from webdriver_manager.chrome import ChromeDriverManager
 from selenium.webdriver.common.by import By
 
 
-#  Chrome. Создаём переменную для опций браузера
-options = webdriver.ChromeOptions()
-#  Пишем в опции: detach, True -- чтобы Chrome не закрывал окно браузера после завершения работы кода
-options.add_experimental_option("detach",True)
-#  Создаём вебдрайвер Chrome, с автоматической проверкой/установкой драйвера и c настройками, которые в options
+#  Chrome. Добавляем опции браузера: detach, True -- чтобы Chrome не закрывал окно браузера после завершения работы кода
+webdriver.ChromeOptions().add_experimental_option("detach",True)
+#  Создаём вебдрайвер Chrome c этими опциями и с автоматической проверкой/установкой драйвера
 driver = webdriver.Chrome(
     service=ChromeService(ChromeDriverManager().install()),
-    options=options
+    options=webdriver.ChromeOptions()
 )
 
 #  Открываем вебдрайвером ссылку
@@ -22,14 +20,12 @@ driver.get('https://saucedemo.com/')
 #  Устанавливаем размер окна
 driver.set_window_size(1080,1080)
 
-#  Генерируем "fake" name (случайное имя)
-fake = Faker("en_US")  #  устанавливаем язык -- английский США
-fake_name = fake.first_name()
+#  Генерируем случайное имя
+fake_name = Faker("en_US").first_name()  #  устанавливаем язык генерации -- английский США
 print(f'A random name "{fake_name}" has been generated for use as a login')
 
-#  Находим элемент для логина, используя XPATH, и Вводим в поле логина сгенерированное "fake" name
-user_name = driver.find_element(By.XPATH, "//input[@id='user-name']")
-user_name.send_keys(fake_name)
+#  Находим элемент для логина, используя XPATH, и вводим в поле логина сгенерированное случайное имя
+driver.find_element(By.XPATH, "//input[@id='user-name']").send_keys(fake_name)
 print(f'Login "{fake_name}" entered')
 
 time.sleep(6)
